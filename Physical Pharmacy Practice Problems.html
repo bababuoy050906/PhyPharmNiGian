@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Physical Pharmacy Practice Problems</title>
+<style>
+:root{--bg:#fdf1f4;--card:#fff;--ink:#2a1535;--mut:#6b5478;--pri:#7b2fa0;--pri2:#9b59b6;--bd:#e3c9ee;--ok:#f4e6fa;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1a1022;--card:#261733;--ink:#f1e6f7;--mut:#b9a3c7;--pri:#c58be6;--pri2:#9b59b6;--bd:#43285a;--ok:#33204a}}
+:root[data-theme="dark"]{--bg:#1a1022;--card:#261733;--ink:#f1e6f7;--mut:#b9a3c7;--pri:#c58be6;--pri2:#9b59b6;--bd:#43285a;--ok:#33204a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:760px;margin:0 auto;padding:18px 14px 40px}
+h1{font-size:1.5rem;margin:0;color:var(--pri)}
+.sub{color:var(--mut);margin:2px 0 14px;font-size:.9rem}
+.panel{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px;margin-bottom:14px}
+.lbl{font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);margin:6px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--bd);background:var(--card);color:var(--ink);border-radius:20px;padding:6px 12px;font:inherit;font-size:.85rem;cursor:pointer}
+.chip.on{background:var(--pri2);border-color:var(--pri2);color:#fff}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+select,.btn{font:inherit;border-radius:10px;border:1px solid var(--bd);padding:9px 12px;background:var(--card);color:var(--ink)}
+.btn{background:var(--pri2);color:#fff;border-color:var(--pri2);font-weight:600;cursor:pointer}
+.btn.alt{background:var(--card);color:var(--pri);border-color:var(--pri2)}
+.btn.go{flex:1}
+ol{padding-left:0;list-style:none;margin:0;counter-reset:q}
+.prob{counter-increment:q;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px 12px 12px 44px;margin-bottom:10px;position:relative}
+.prob:before{content:counter(q);position:absolute;left:12px;top:12px;width:24px;height:24px;border-radius:50%;background:var(--pri2);color:#fff;text-align:center;font-size:.8rem;line-height:24px;font-weight:700}
+.tag{display:block;font-size:.72rem;color:var(--pri);margin-bottom:3px}
+hr{border:0;border-top:2px dashed var(--pri2);margin:20px 0 14px}
+.sol{background:var(--ok);border-radius:12px;padding:10px 12px;margin-bottom:10px;font-size:.92rem}
+.sol p{margin:3px 0}
+.ans{font-weight:700;color:var(--pri);font-size:1rem}
+.note{font-size:.78rem;color:var(--mut)}
+.empty{text-align:center;color:var(--mut);padding:24px 0}
+</style></head><body><main>
+<h1>Physical Pharmacy Practice</h1>
+<p class="sub">Pick a topic, generate fresh problems, then reveal the full computations.</p>
+<div class="panel">
+<div class="lbl">Broad topic</div><div class="chips" id="chips"></div>
+<div class="row">
+<select id="cnt"><option value="5">5 problems</option><option value="10">10 problems</option><option value="all">One per formula</option></select>
+<button class="btn go" id="gen">Generate problems</button>
+</div></div>
+<div id="out"><div class="empty">Choose a topic and tap Generate.</div></div>
+<script>
+const R=(a,b,d=0)=>{const k=10**d;return Math.round((a+Math.random()*(b-a))*k)/k};
+const P=a=>a[Math.floor(Math.random()*a.length)];
+const n=x=>String(Number(x.toPrecision(10)));
+const f=x=>x.toFixed(2);
+const sp=b=>`10<sup>−${b}</sup>`;
+const RG=0.08205;
+const T=[
+{id:'gas',n:'Gas Laws',ex:'Prelims',g:[
+['Boyle’s law',()=>{const g=P(['oxygen','nitrogen','helium','nitrous oxide','carbon dioxide']),v=R(2,10,1),p1=R(1,3,1),p2=R(p1+0.5,p1+4,1),a=p1*v/p2;
+return [`A sample of ${g} gas occupies ${n(v)} L at ${n(p1)} atm. At constant temperature, what is its volume (L) at ${n(p2)} atm?`,
+['P₁V₁ = P₂V₂ → V₂ = P₁V₁ / P₂',`V₂ = (${n(p1)} atm × ${n(v)} L) / ${n(p2)} atm`],`V₂ = ${f(a)} L`]}],
+['Charles’s law',()=>{const g=P(['oxygen','nitrogen','argon','carbon dioxide']),v=R(1,6,1),t1=R(10,30),t2=R(45,110),a=v*(t2+273.15)/(t1+273.15);
+return [`A ${n(v)} L sample of ${g} gas at ${t1} °C is heated to ${t2} °C at constant pressure. What is the new volume (L)?`,
+['V₁/T₁ = V₂/T₂ → V₂ = V₁T₂ / T₁',`T₁ = ${t1} + 273.15 = ${n(t1+273.15)} K; T₂ = ${t2} + 273.15 = ${n(t2+273.15)} K`,`V₂ = ${n(v)} L × ${n(t2+273.15)} K / ${n(t1+273.15)} K`],`V₂ = ${f(a)} L`]}],
+['Ideal gas law',()=>{const [g,mw]=P([['oxygen',32],['nitrogen',28.02],['carbon dioxide',44.01]]),m=R(5,40,1),v=R(5,20,1),t=R(15,40),mol=m/mw,a=mol*RG*(t+273.15)/v;
+return [`Calculate the pressure (atm) exerted by ${n(m)} g of ${g} (MW ${n(mw)} g/mol) in a ${n(v)} L container at ${t} °C. R = 0.08205 L·atm/(mol·K).`,
+['n = g / MW; PV = nRT → P = nRT / V',`n = ${n(m)} / ${n(mw)} = ${mol.toFixed(4)} mol`,`T = ${t} + 273.15 = ${n(t+273.15)} K`,`P = (${mol.toFixed(4)} × 0.08205 × ${n(t+273.15)}) / ${n(v)}`],`P = ${f(a)} atm`]}]]},
+{id:'conc',n:'Concentration',ex:'Prelims',g:[
+['Molarity',()=>{const [d,mw]=P([['sodium chloride',58.44],['dextrose',180.16],['potassium chloride',74.55],['sodium bicarbonate',84.01]]),m=R(2,25,1),v=R(100,1000),mol=m/mw,a=mol/(v/1000);
+return [`A solution contains ${n(m)} g of ${d} (MW ${n(mw)} g/mol) in ${v} mL of solution. Calculate its molarity.`,
+['M = mol solute / L solution; mol = g / MW',`mol = ${n(m)} / ${n(mw)} = ${mol.toFixed(4)} mol`,`L = ${v} / 1000 = ${n(v/1000)} L`,`M = ${mol.toFixed(4)} / ${n(v/1000)}`],`M = ${f(a)} mol/L`]}],
+['Molality',()=>{const [d,mw]=P([['urea',60.06],['glycerin',92.09],['dextrose',180.16],['sucrose',342.3]]),m=R(5,40,1),k=R(0.2,1.5,2),mol=m/mw,a=mol/k;
+return [`${n(m)} g of ${d} (MW ${n(mw)} g/mol) is dissolved in ${n(k)} kg of water. What is the molality?`,
+['m = mol solute / kg solvent',`mol = ${n(m)} / ${n(mw)} = ${mol.toFixed(4)} mol`,`m = ${mol.toFixed(4)} / ${n(k)}`],`m = ${f(a)} mol/kg`]}],
+['Mole fraction',()=>{const [d,mw]=P([['ethanol',46.07],['urea',60.06],['glycerin',92.09]]),m=R(20,60,1),w=R(60,120),ns=m/mw,nw=w/18.02,a=ns/(ns+nw);
+return [`A solution is prepared with ${n(m)} g of ${d} (MW ${n(mw)} g/mol) and ${w} g of water (MW 18.02 g/mol). Calculate the mole fraction of ${d}.`,
+['X = mol solute / (mol solute + mol solvent)',`mol ${d} = ${n(m)} / ${n(mw)} = ${ns.toFixed(4)}`,`mol water = ${w} / 18.02 = ${nw.toFixed(4)}`,`X = ${ns.toFixed(4)} / (${ns.toFixed(4)} + ${nw.toFixed(4)})`],`X = ${f(a)}`]}]]},
+{id:'coll',n:'Colligative Properties',ex:'Prelims',g:[
+['Raoult’s law',()=>{const [d,mw]=P([['glucose',180.16],['urea',60.06],['sucrose',342.3]]),m=R(10,50,1),w=R(100,250),ns=m/mw,nw=w/18.02,x=nw/(nw+ns),a=x*23.76;
+return [`What is the vapor pressure (mmHg) of a solution of ${n(m)} g ${d} (MW ${n(mw)} g/mol) in ${w} g of water at 25 °C? Vapor pressure of pure water = 23.76 mmHg.`,
+['VP(sol) = X(solvent) × VP(solvent)',`mol ${d} = ${ns.toFixed(4)}; mol water = ${w}/18.02 = ${nw.toFixed(4)}`,`X(water) = ${nw.toFixed(4)} / (${nw.toFixed(4)} + ${ns.toFixed(4)}) = ${x.toFixed(4)}`,`VP = ${x.toFixed(4)} × 23.76`],`VP = ${f(a)} mmHg`]}],
+['Boiling point elevation',()=>{const [d,mw]=P([['urea',60.06],['glycerin',92.09],['dextrose',180.16]]),m=R(10,60,1),k=R(0.2,1,2),mm=m/mw/k,a=0.512*mm;
+return [`${n(m)} g of ${d} (MW ${n(mw)} g/mol) is dissolved in ${n(k)} kg of water. Find the boiling point elevation (°C). Kb of water = 0.512 °C·kg/mol.`,
+['ΔBP = Kb × m; m = mol solute / kg solvent',`m = (${n(m)} / ${n(mw)}) / ${n(k)} = ${mm.toFixed(4)} mol/kg`,`ΔBP = 0.512 × ${mm.toFixed(4)}`],`ΔBP = ${f(a)} °C`]}],
+['Freezing point depression',()=>{const [d,mw]=P([['mannitol',182.17],['urea',60.06],['propylene glycol',76.09]]),m=R(10,60,1),k=R(0.2,1,2),mm=m/mw/k,a=1.86*mm;
+return [`A solution contains ${n(m)} g of ${d} (MW ${n(mw)} g/mol) in ${n(k)} kg of water. Calculate the freezing point depression (°C). Kf of water = 1.86 °C·kg/mol.`,
+['ΔFP = Kf × m',`m = (${n(m)} / ${n(mw)}) / ${n(k)} = ${mm.toFixed(4)} mol/kg`,`ΔFP = 1.86 × ${mm.toFixed(4)}`],`ΔFP = ${f(a)} °C`]}],
+['Osmotic pressure',()=>{const [d,mw,i]=P([['sodium chloride',58.44,1.8],['dextrose',180.16,1],['potassium chloride',74.55,1.8]]),m=R(1,20,1),l=R(0.25,1.5,2),t=R(25,37),M=m/mw/l,a=i*M*RG*(t+273.15);
+return [`Calculate the osmotic pressure (atm) of a solution of ${n(m)} g ${d} (MW ${n(mw)} g/mol, i = ${n(i)}) in ${n(l)} L at ${t} °C. R = 0.08205 L·atm/(mol·K).`,
+['π = iMRT; M = mol / L soln',`M = (${n(m)} / ${n(mw)}) / ${n(l)} = ${M.toFixed(4)} mol/L`,`T = ${t} + 273.15 = ${n(t+273.15)} K`,`π = ${n(i)} × ${M.toFixed(4)} × 0.08205 × ${n(t+273.15)}`],`π = ${f(a)} atm`]}]]},
+{id:'ph',n:'pH / pOH',ex:'Midterms',g:[
+['pH from [OH⁻]',()=>{const s=P(['ammonia','sodium borate','antacid','sodium carbonate']),a=R(1,9,1),b=R(3,6),po=-Math.log10(a*10**-b),ph=14-po;
+return [`A ${s} solution has [OH⁻] = ${n(a)} × ${sp(b)} M at 25 °C. Calculate its pH.`,
+['pOH = −log[OH⁻]; pH = 14 − pOH',`pOH = −log(${n(a)} × 10⁻${b}) = ${po.toFixed(2)}`,`pH = 14 − ${po.toFixed(2)}`],`pH = ${f(ph)}`]}],
+['pOH from pH',()=>{const s=P(['ophthalmic solution','buffer','nasal spray','otic solution']),ph=R(3,10,2),a=14-ph;
+return [`A ${s} has a pH of ${n(ph)}. What is its pOH?`,['pOH = 14 − pH',`pOH = 14 − ${n(ph)}`],`pOH = ${f(a)}`]}]]},
+{id:'tone',n:'Tonicity (NaCl Eq. / White–Vincent)',ex:'Midterms',g:[
+['NaCl equivalent (S1–S3)',()=>{const [d,e]=P([['pilocarpine nitrate',0.23],['atropine sulfate',0.13],['tetracaine HCl',0.18],['ephedrine sulfate',0.23]]),p=R(0.25,1.5,2),v=R(15,60),s1=p/100*v*e,s2=0.9/100*v,s3=s2-s1;
+return [`Rx: ${d} ${n(p)}%, sodium chloride q.s., purified water ad ${v} mL, make isotonic. The NaCl equivalent of ${d} is ${n(e)}. How many grams of sodium chloride are needed?`,
+['S₁ = (g/100 mL) × (mL) × E = NaCl equivalent of the drug','S₂ = (0.9 g/100 mL) × (mL) = NaCl for isotonicity','S₃ = S₂ − S₁',`S₁ = (${n(p)}/100) × ${v} × ${n(e)} = ${s1.toFixed(4)} g`,`S₂ = 0.009 × ${v} = ${s2.toFixed(4)} g`,`S₃ = ${s2.toFixed(4)} − ${s1.toFixed(4)}`],`S₃ = ${f(s3)} g NaCl`]}],
+['Boric acid (S4)',()=>{const [d,e]=P([['chloramphenicol',0.14],['atropine sulfate',0.13],['homatropine HBr',0.17],['tetracaine HCl',0.18]]),p=R(0.25,1.5,2),v=R(15,60),s1=p/100*v*e,s2=0.009*v,s3=s2-s1,s4=s3/0.5;
+return [`Rx: ${d} ${n(p)}%, boric acid q.s., purified water ad ${v} mL, make isotonic. E of ${d} = ${n(e)}; E of boric acid = 0.5. How many grams of boric acid are needed?`,
+['S₁ = (g/100 mL)(mL)(E); S₂ = 0.9 g/100 mL × mL; S₃ = S₂ − S₁','S₄ = S₃ / (E of boric acid)',`S₁ = ${s1.toFixed(4)} g; S₂ = ${s2.toFixed(4)} g; S₃ = ${s3.toFixed(4)} g`,`S₄ = ${s3.toFixed(4)} / 0.5`],`S₄ = ${f(s4)} g boric acid`]}],
+['White–Vincent method',()=>{const [d,e]=P([['pilocarpine nitrate',0.23],['ephedrine sulfate',0.23],['tetracaine HCl',0.18],['atropine sulfate',0.13]]),w=R(0.1,1,2),a=w*e*111.1;
+return [`How many mL of water should be added to ${n(w)} g of ${d} (E = ${n(e)}) to make an isotonic solution?`,
+['V = W × E × 111.1',`V = ${n(w)} × ${n(e)} × 111.1`],`V = ${f(a)} mL`]}]]},
+{id:'sg',n:'Specific Gravity (Lab)',ex:'Midterms',g:[
+['Specific gravity',()=>{const s=P(['glycerin','mineral oil','propylene glycol','syrup']),w=R(30,120,1),sg=R(0.85,1.4,2),x=R(w*sg,w*sg,1),a=x/w;
+return [`${n(x)} g of ${s} occupies the same volume as ${n(w)} g of water. What is the specific gravity of ${s}?`,
+['Sp. gr. = weight of substance / weight of equal volume of water',`Sp. gr. = ${n(x)} / ${n(w)}`],`Sp. gr. = ${f(a)}`]}],
+['Pycnometer',()=>{const e=R(20,30,2),wn=R(48,52,2),sg=R(0.85,1.4,2),ln=Math.round(wn*sg*100)/100,a=ln/wn,s=P(['glycerin','castor oil','syrup','mineral oil']);
+return [`An empty pycnometer weighs ${n(e)} g. Filled with water it weighs ${n(Math.round((e+wn)*100)/100)} g, and filled with ${s} it weighs ${n(Math.round((e+ln)*100)/100)} g. Find the specific gravity of ${s}.`,
+['Sp. gr. = (filled with liquid − empty) / (filled with water − empty)',`Liquid = ${n(Math.round((e+ln)*100)/100)} − ${n(e)} = ${n(ln)} g; water = ${n(wn)} g`,`Sp. gr. = ${n(ln)} / ${n(wn)}`],`Sp. gr. = ${f(a)}`]}],
+['Displacement (plummet)',()=>{const wt=R(8,20,2),sg=R(0.85,1.3,2),o=Math.round(wt*sg*100)/100,a=o/wt,s=P(['mineral oil','glycerin','castor oil']);
+return [`A glass plummet displaces ${n(wt)} g of water and ${n(o)} g of ${s}. Calculate the specific gravity of ${s}.`,
+['Sp. gr. = weight of liquid displaced / weight of water displaced',`Sp. gr. = ${n(o)} / ${n(wt)}`],`Sp. gr. = ${f(a)}`]}],
+['Weight from volume',()=>{const s=P(['glycerin','syrup','mineral oil','propylene glycol']),v=R(15,500),sg=R(0.85,1.4,2),a=v*sg;
+return [`How many grams of ${s} (specific gravity ${n(sg)}) are in ${v} mL?`,['g = mL × Sp. gr.',`g = ${v} × ${n(sg)}`],`g = ${f(a)} g`]}],
+['Specific volume',()=>{const s=P(['glycerin','syrup','chloroform','mineral oil']),sg=R(0.85,1.6,2),a=1/sg;
+return [`${s[0].toUpperCase()+s.slice(1)} has a specific gravity of ${n(sg)}. What is its specific volume (mL/g)?`,['Specific volume = 1 / Sp. gr.',`Specific volume = 1 / ${n(sg)}`],`${f(a)} mL/g`]}]]},
+{id:'hen',n:'Henry’s Law',ex:'Midterms',g:[
+['C = kP',()=>{const g=P(['oxygen','nitrogen','carbon dioxide']),k=R(20,60,1),p=R(0.5,3,1),a=k*p;
+return [`The solubility constant of ${g} in water at 25 °C is ${n(k)} mg/(L·atm). What is the concentration (mg/L) dissolved at a partial pressure of ${n(p)} atm?`,
+['C = kP',`C = ${n(k)} × ${n(p)}`],`C = ${f(a)} mg/L`]}]]},
+{id:'stk',n:'Stokes’ Law',ex:'Finals',g:[
+['Settling velocity',()=>{const s=P(['zinc oxide','calcium carbonate','bismuth subnitrate','kaolin']),d=R(0.01,0.03,3),rs=R(1.8,3.5,1),ro=R(0.9,1.3,2),h=R(0.01,0.05,2),a=d*d*(rs-ro)*980/(18*h);
+return [`A ${s} particle (diameter ${n(d)} cm, density ${n(rs)} g/cm³) settles in a vehicle of density ${n(ro)} g/cm³ and viscosity ${n(h)} poise. Find the rate of settling (cm/s). g = 980 cm/s².`,
+['v = d²(ρs − ρo)g / 18η',`v = (${n(d)})² × (${n(rs)} − ${n(ro)}) × 980 / (18 × ${n(h)})`],`v = ${f(a)} cm/s`]}],
+['Particle diameter',()=>{const rs=R(1.8,3.5,1),ro=R(0.9,1.3,2),h=R(0.01,0.05,2),v=R(0.5,3,2),d=Math.sqrt(18*h*v/((rs-ro)*980)),a=d*1e4;
+return [`A particle (density ${n(rs)} g/cm³) settles at ${n(v)} cm/s in a medium of density ${n(ro)} g/cm³ and viscosity ${n(h)} poise. Calculate its diameter in μm. g = 980 cm/s².`,
+['d² = 18ηv / [(ρs − ρo)g]',`d² = (18 × ${n(h)} × ${n(v)}) / (${n(Math.round((rs-ro)*100)/100)} × 980)`,`d = ${d.toFixed(5)} cm = ${f(a)} μm`],`d = ${f(a)} μm`]}],
+['Viscosity',()=>{const rs=R(1.8,3.5,1),ro=R(0.9,1.3,2),d=R(0.01,0.03,3),v=R(0.5,3,2),h=d*d*(rs-ro)*980/(18*v),a=h*100;
+return [`A ${n(d)} cm particle (density ${n(rs)} g/cm³) settles at ${n(v)} cm/s in a vehicle of density ${n(ro)} g/cm³. Find the viscosity of the vehicle in centipoise. g = 980 cm/s².`,
+['η = d²(ρs − ρo)g / 18v',`η = (${n(d)})² × (${n(Math.round((rs-ro)*100)/100)}) × 980 / (18 × ${n(v)}) = ${h.toFixed(4)} poise`,'1 poise = 100 centipoise'],`η = ${f(a)} cP`]}],
+['Density of solid',()=>{const rs=R(1.8,3.5,1),ro=R(0.9,1.3,2),h=R(0.01,0.05,2),d=R(0.01,0.03,3),v=Math.round(d*d*(rs-ro)*980/(18*h)*100)/100,a=18*h*v/(d*d*980)+ro;
+return [`A particle of diameter ${n(d)} cm settles at ${n(v)} cm/s in a vehicle of density ${n(ro)} g/cm³ and viscosity ${n(h)} poise. Calculate the density of the solid (g/cm³). g = 980 cm/s².`,
+['ρs = 18ηv / (d²g) + ρo',`ρs = (18 × ${n(h)} × ${n(v)}) / ((${n(d)})² × 980) + ${n(ro)}`],`ρs = ${f(a)} g/cm³`]}]]},
+{id:'sed',n:'Sedimentation Parameters',ex:'Finals',g:[
+['Flocculated F',()=>{const s=P(['zinc oxide','magnesium hydroxide','bismuth subnitrate']),vo=R(40,100),vu=R(Math.round(vo*0.4),Math.round(vo*0.7)),a=vu/vo;
+return [`A flocculated ${s} suspension of ${vo} mL settles to a final sediment volume of ${vu} mL. Calculate the sedimentation volume, F.`,['F = Vu / Vo',`F = ${vu} / ${vo}`],`F = ${f(a)}`]}],
+['Deflocculated F∞',()=>{const vo=R(40,100),vu=R(5,15),a=vu/vo;
+return [`A deflocculated suspension of ${vo} mL has a final sediment volume of ${vu} mL. Calculate F∞.`,['F∞ = Vu / Vo',`F∞ = ${vu} / ${vo}`],`F∞ = ${f(a)}`]}],
+['Degree of flocculation',()=>{const vo=R(40,100),vu=R(Math.round(vo*0.4),Math.round(vo*0.7)),vd=R(5,15),F=vu/vo,Fi=vd/vo,a=F/Fi;
+return [`A suspension of ${vo} mL settles to ${vu} mL when flocculated and ${vd} mL when deflocculated. Calculate the degree of flocculation, β.`,['β = F / F∞',`F = ${vu}/${vo} = ${F.toFixed(4)}; F∞ = ${vd}/${vo} = ${Fi.toFixed(4)}`,`β = ${F.toFixed(4)} / ${Fi.toFixed(4)}`],`β = ${f(a)}`]}]]},
+{id:'hlb',n:'HLB',ex:'Finals',g:[
+['HLB from S and A',()=>{const s=P(['glyceryl monostearate','sorbitan monolaurate','PEG-400 monostearate','sorbitan monooleate']),S=R(45,160),A=R(170,260),a=20*(1-S/A);
+return [`A surfactant, ${s}, has a saponification number of ${S} and an acid number of ${A}. Calculate its HLB.`,['HLB = 20(1 − S/A)',`HLB = 20 × (1 − ${S}/${A})`],`HLB = ${f(a)}`]}]]},
+{id:'por',n:'Porosity',ex:'Finals',g:[
+['Intraparticle (GAP)',()=>{const vp=R(20,40,1),vg=vp+R(2,10,1),a=(vg-vp)/vg*100;
+return [`A powder has a true volume of ${n(vp)} mL and a granule volume of ${n(vg)} mL. Calculate the intraparticle porosity (%).`,['Intraparticle = (Vg − Vp) / Vg',`= (${n(vg)} − ${n(vp)}) / ${n(vg)} × 100`],`${f(a)}%`]}],
+['Interparticle (BEG)',()=>{const vp=R(20,40,1),vg=vp+R(2,10,1),vb=vg+R(15,40,1),a=(vb-vg)/vb*100;
+return [`A powder has a granule volume of ${n(vg)} mL and a bulk volume of ${n(vb)} mL. Calculate the interparticle porosity (%).`,['Interparticle = (Vb − Vg) / Vb',`= (${n(vb)} − ${n(vg)}) / ${n(vb)} × 100`],`${f(a)}%`]}],
+['Total (BOP)',()=>{const vp=R(20,40,1),vg=vp+R(2,10,1),vb=vg+R(15,40,1),a=(vb-vp)/vb*100;
+return [`A powder has a true volume of ${n(vp)} mL and a bulk volume of ${n(vb)} mL. Calculate the total porosity (%).`,['Total = (Vb − Vp) / Vb',`= (${n(vb)} − ${n(vp)}) / ${n(vb)} × 100`],`${f(a)}%`]}]]},
+{id:'flow',n:'Flow Properties',ex:'Finals',g:[
+['Angle of repose',()=>{const s=P(['lactose','acetaminophen','starch','microcrystalline cellulose']),h=R(2,6,1),r=R(2.5,5,1),a=Math.atan(h/r)*180/Math.PI;
+return [`A ${s} powder forms a cone ${n(h)} cm high with a base radius of ${n(r)} cm. Calculate the angle of repose (degrees).`,['θ = tan⁻¹(h / r)',`θ = tan⁻¹(${n(h)} / ${n(r)})`],`θ = ${f(a)}°`]}],
+['Tapped density',()=>{const m=R(20,60,1),v=R(30,80),a=m/v;
+return [`${n(m)} g of a powder occupies ${v} mL after tapping. Calculate the tapped density (g/mL).`,['Tapped density = mass / tapped volume',`= ${n(m)} / ${v}`],`${f(a)} g/mL`]}],
+['Hausner’s ratio',()=>{const b=R(0.4,0.8,2),t=Math.round((b+R(0.05,0.25,2))*100)/100,a=t/b;
+return [`A powder has a bulk density of ${n(b)} g/mL and a tapped density of ${n(t)} g/mL. Calculate Hausner’s ratio.`,['Hausner’s ratio = ρtapped / ρbulk',`= ${n(t)} / ${n(b)}`],`Hausner’s ratio = ${f(a)}`]}],
+['Carr’s index',()=>{const b=R(0.4,0.8,2),t=Math.round((b+R(0.05,0.25,2))*100)/100,a=(t-b)/t*100;
+return [`A powder has a bulk density of ${n(b)} g/mL and a tapped density of ${n(t)} g/mL. Calculate Carr’s compressibility index.`,['CI = (ρtapped − ρbulk) / ρtapped × 100',`= (${n(t)} − ${n(b)}) / ${n(t)} × 100`],`CI = ${f(a)}%`]}]]}
+];
+let sel='all',last=null;
+const keys=[['all','All topics'],['ex:Prelims','Prelims'],['ex:Midterms','Midterms'],['ex:Finals','Finals'],...T.map(t=>[t.id,t.n])];
+const chips=document.getElementById('chips'),out=document.getElementById('out');
+function drawChips(){chips.innerHTML='';keys.forEach(([k,l])=>{const b=document.createElement('button');b.className='chip'+(k===sel?' on':'');b.textContent=l;b.onclick=()=>{sel=k;drawChips()};chips.appendChild(b)})}
+drawChips();
+function pool(){const ts=T.filter(t=>sel==='all'||sel===t.id||sel==='ex:'+t.ex);return ts.flatMap(t=>t.g.map(g=>[t.n,g[0],g[1]]))}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function gen(){const p=pool(),c=document.getElementById('cnt').value;let list=[];
+if(c==='all')list=shuffle(p);else{const N=+c;while(list.length<N)list=list.concat(shuffle(p));list=list.slice(0,N)}
+const items=list.map(([t,l,fn])=>({t,l,r:fn()}));
+out.innerHTML='<ol>'+items.map(i=>`<li class="prob"><span class="tag">${i.t} · ${i.l}</span>${i.r[0]}</li>`).join('')+'</ol>'+
+'<hr><div class="row" style="margin:0 0 10px"><button class="btn alt" id="tg">Show solutions</button><span class="note">Final answers rounded to 2 decimals.</span></div><div id="sols" hidden>'+
+items.map((i,k)=>`<div class="sol"><b>${k+1}. ${i.l}</b>${i.r[1].map(s=>`<p>${s}</p>`).join('')}<p class="ans">Answer: ${i.r[2]}</p></div>`).join('')+'</div>';
+document.getElementById('tg').onclick=e=>{const s=document.getElementById('sols');s.hidden=!s.hidden;e.target.textContent=s.hidden?'Show solutions':'Hide solutions'};
+out.scrollIntoView({behavior:'smooth'})}
+document.getElementById('gen').onclick=gen;
+</script></main></body></html>
